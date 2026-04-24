@@ -7,9 +7,6 @@ class TDA(nn.Module):
         self.time_window = time_window
         self.scaling_factor = scaling_factor
 
-    def weight(self, t):
-        return self.scaling_factor * torch.exp(-t / self.time_window)
-
     def forward(self, x):
         t = torch.arange(x.shape[2], dtype=torch.float32, device=x.device)
         weights = self.scaling_factor * torch.exp(-t / self.time_window)

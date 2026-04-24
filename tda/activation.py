@@ -1,6 +1,5 @@
 import torch
 import torch.nn as nn
-import numpy as np
 
 
 class TDA(nn.Module):
@@ -43,9 +42,6 @@ class TDA(nn.Module):
             self.op = torch.mean
         else:
             raise ValueError('op must be either "sum" or "mean"')
-
-    def weight(self, t):
-        return self.scaling_factor * np.exp(-t / self.time_window)
 
     def forward(self, x: torch.Tensor):
         """
