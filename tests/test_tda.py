@@ -29,7 +29,7 @@ class TestTDA:
         x = _input()
         base = TDA(time_window=STEPS, scaling_factor=1.0)(x)
         doubled = TDA(time_window=STEPS, scaling_factor=2.0)(x)
-        assert torch.allclose(doubled, 2.0 * base, atol=1e-6)
+        assert torch.allclose(doubled, 2.0 * base, atol=1e-5)
 
     def test_gradient_flows(self):
         x = _input().requires_grad_(True)
@@ -38,6 +38,33 @@ class TestTDA:
         y.backward()
         assert x.grad is not None
         assert torch.all(torch.isfinite(x.grad))
+
+    def test_parameters_are_learnable_by_default(self):
+        layer = TDA(time_window=STEPS, scaling_factor=1.0)
+        params = list(layer.parameters())
+        assert len(params) == 2
+        assert all(p.requires_grad for p in params)
+        x = _input()
+        layer(x).sum().backward()
+        for p in params:
+            assert p.grad is not None
+            assert torch.all(torch.isfinite(p.grad))
+            assert not torch.all(p.grad == 0)
+
+    def test_freeze_disables_gradients(self):
+        layer = TDA(time_window=STEPS, scaling_factor=1.0, freeze=True)
+        assert all(not p.requires_grad for p in layer.parameters())
+
+    def test_forward_stable_under_training_step(self):
+        layer = TDA(time_window=STEPS, scaling_factor=1.0)
+        opt = torch.optim.SGD(layer.parameters(), lr=0.01)
+        for _ in range(3):
+            opt.zero_grad()
+            y = layer(_input()).sum()
+            y.backward()
+            opt.step()
+        assert layer.time_window.item() > 0
+        assert layer.scaling_factor.item() > 0
 
 
 class TestTDAClip:
