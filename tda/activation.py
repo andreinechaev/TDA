@@ -2,14 +2,14 @@ import torch
 import torch.nn as nn
 
 
-class TDA(nn.Module):
+class TDAActivation(nn.Module):
     """
     Temporal Decaying Accumulator (TDA) function
 
     The function designed for handling time-dependent data in neural networks.
     The primary objective of TDA is to emphasize the importance of recent information
     while diminishing the influence of older data.
-    This is achieved through the use of an exponential decay function that computes the weights 
+    This is achieved through the use of an exponential decay function that computes the weights
     for inputs based on their age, and a clipping mechanism that limits the maximum value of the output
     """
 
@@ -31,7 +31,7 @@ class TDA(nn.Module):
             making the output less sensitive to the presence of multiple inputs within the time window.
             Using the mean can help reduce the impact of outliers and noise in the input data.
         """
-        super(TDA, self).__init__()
+        super(TDAActivation, self).__init__()
         self.time_window = time_window
         self.max_value = max_value
         self.scaling_factor = scaling_factor
