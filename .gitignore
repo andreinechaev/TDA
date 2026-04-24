@@ -3,6 +3,16 @@
 
 # Python
 __pycache__/
+*.egg-info/
+*.egg
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.so
+.venv/
+venv/
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -15,4 +25,7 @@ __pycache__/
 # Data
 *.txt
 *.csv
+*.zip
+*.tar.gz
 data/
+aclImdb/
