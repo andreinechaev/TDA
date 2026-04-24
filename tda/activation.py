@@ -1,6 +1,8 @@
 import torch
 import torch.nn as nn
 
+from tda.nn import _resolve_op
+
 
 class TDAActivation(nn.Module):
     """
@@ -35,13 +37,7 @@ class TDAActivation(nn.Module):
         self.time_window = time_window
         self.max_value = max_value
         self.scaling_factor = scaling_factor
-
-        if op == 'sum':
-            self.op = torch.sum
-        elif op == 'mean':
-            self.op = torch.mean
-        else:
-            raise ValueError('op must be either "sum" or "mean"')
+        self.op = _resolve_op(op)
 
     def forward(self, x: torch.Tensor):
         """
