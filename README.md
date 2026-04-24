@@ -62,7 +62,7 @@ More examples can be found below
 - [IMDB Sentiment Analysis](nlp.ipynb)
 - [US Unemployment Rate](unemployment_us.ipynb)
 
-> [TDA pacakage](tda/activation.py) contains TDA and TDAV2 class that are an attempt to make TDA more flexible and easier to use. Final approach prefers granularaty over complexity and definined in [nn module](tda/nn.py)
+> [TDA pacakage](tda/activation.py) contains the monolithic TDA class. Final approach prefers granularaty over complexity and definined in [nn module](tda/nn.py)
 
 ### Hyperparameters
 
